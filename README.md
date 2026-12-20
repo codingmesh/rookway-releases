@@ -1,9 +1,12 @@
-# macOS Egress Guard installer
+# Rookway releases
+
+This repository currently distributes the **macOS Egress Guard CLI**. The standalone CLI and the Rookway desktop app have separate versions. The desktop app is not available for public download here.
+
+## macOS Egress Guard CLI
 
 macOS Egress Guard uses PF and launchd to block new direct connections from
 physical network interfaces to Anthropic's documented API endpoints and the
-observed OpenAI API addresses. Other
-public IPv6 traffic remains subject to the Mac's existing network policy.
+observed OpenAI API addresses. Other public IPv6 traffic remains subject to the Mac's existing network policy.
 This repository distributes the installer, documentation and versioned assets.
 
 ## Install on macOS
@@ -13,12 +16,12 @@ archive against its pinned SHA-256 digest, and asks for administrator access
 when applying the configuration. It uses tools shipped with macOS.
 
 ```sh
-installer=$(curl -qfsSL https://raw.githubusercontent.com/codingmesh/macos-egress-guard-install/main/install.sh) && test -n "$installer" && /bin/bash -c "$installer"
+installer=$(curl -qfsSL https://raw.githubusercontent.com/codingmesh/rookway-releases/main/install.sh) && test -n "$installer" && /bin/bash -c "$installer"
 ```
 
 To review the script first or pin the installer itself, download it from the
-[v0.2.0 tag](https://github.com/codingmesh/macos-egress-guard-install/blob/v0.2.0/install.sh).
-The [release](https://github.com/codingmesh/macos-egress-guard-install/releases/tag/v0.2.0)
+[v0.2.0 tag](https://github.com/codingmesh/rookway-releases/blob/v0.2.0/install.sh).
+The [release](https://github.com/codingmesh/rookway-releases/releases/tag/v0.2.0)
 also contains the archive and its checksum manifest.
 
 ### Preflight and automation

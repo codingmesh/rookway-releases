@@ -19,7 +19,7 @@ done
 tag=v0.2.0
 sha256=7571f2d97cc1dcd12a33eee7a7edab464d19c12a18ac0fd3022ae3b0e11cb965
 archive="macos-egress-guard-$tag.tar.gz"
-url="https://github.com/codingmesh/macos-egress-guard-install/releases/download/$tag/$archive"
+url="https://github.com/codingmesh/rookway-releases/releases/download/$tag/$archive"
 work=$(mktemp -d)
 trap '/bin/rm -r -- "$work"' EXIT
 trap 'exit 130' INT
