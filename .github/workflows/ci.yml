@@ -1,0 +1,24 @@
+name: Distribution checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check workflows and installer
+        run: |
+          set -euo pipefail
+          shellcheck -S warning .github/*.sh install.sh
+          GOBIN="$RUNNER_TEMP" go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          # actionlint 1.7.12 predates GitHub's concurrency queue field.
+          "$RUNNER_TEMP/actionlint" -ignore '^unexpected key "queue" for "concurrency" section\.'
+          python3 -B -m unittest discover -s .github/tests

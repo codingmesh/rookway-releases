@@ -9,31 +9,30 @@ permissions:
 
 concurrency:
   group: public-cli
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   check:
-    runs-on: macos-26
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Verify the CLI without installing it
+      - name: Verify delivery without executing the installer
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
-            ./install.sh --check --non-interactive
-            exit
+            tag=$(sed -n 's/^tag=//p' install.sh)
+            mkdir .candidate
+            for file in "rookway-cli-$tag.tar.gz" SHA256SUMS; do
+              curl -qfsSL --retry 3 --proto '=https' "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$file" -o ".candidate/$file"
+            done
+            grep -Fx "sha256=$(cut -d' ' -f1 .candidate/SHA256SUMS)" install.sh
+          else
+            tag=${GITHUB_REF_NAME#cli-sync/}
           fi
-          tag=${GITHUB_REF_NAME#cli-sync/}
-          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          cd .candidate
-          name="rookway-cli-$tag.tar.gz"
-          shasum -a 256 "$name" | cmp - SHA256SUMS
-          tar -xzf "$name"
-          grep -Fxq "PRODUCT_VERSION=\"${tag#v}\"" rookway-cli/rookway
-          ./rookway-cli/install.sh --check --non-interactive
+          python3 .github/check-cli.py "$tag" .candidate
 
   publish:
     if: github.event_name == 'push' && github.repository == 'codingmesh/rookway-releases'
@@ -55,6 +54,7 @@ jobs:
           [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           mv .candidate "$RUNNER_TEMP/assets"
           git switch --detach origin/main
+          python3 .github/check-cli.py "$tag" "$RUNNER_TEMP/assets"
           bash .github/publish-cli.sh "$tag" "$RUNNER_TEMP/assets"
           # Never discard a newer delivery that arrived during this run.
           git push --force-with-lease="$GITHUB_REF:$GITHUB_SHA" origin ":$GITHUB_REF"

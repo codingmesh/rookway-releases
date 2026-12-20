@@ -16,22 +16,36 @@ if [[ $(printf '%s\n' "$tag" "$current" | sort -V | tail -1) != "$tag" ]]; then
 fi
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-if ! git rev-parse --verify --quiet "refs/tags/$tag" >/dev/null; then
-  [[ "$tag" != "$current" ]]
-  sed -i -e "s/^tag=.*/tag=$tag/" -e "s/^sha256=.*/sha256=$hash/" install.sh
-  python3 - "$current" "$tag" <<'PY'
+if [[ "$tag" != "$current" ]]; then
+  python3 - "$current" "$tag" "$hash" <<'PYTHON'
 from pathlib import Path
-import sys
+import re, sys
+current, tag, digest = sys.argv[1:]
 p = Path("README.md")
 s = p.read_text()
-assert sys.argv[1] in s
-p.write_text(s.replace(sys.argv[1], sys.argv[2]))
-PY
+if current not in s:
+    sys.exit("Missing current release in README")
+p.write_text(s.replace(current, tag))
+p = Path("install.sh")
+s = p.read_text()
+for key, value in (("tag", tag), ("sha256", digest)):
+    s, count = re.subn("^" + key + "=.*$", key + "=" + value, s, flags=re.M)
+    if count != 1:
+        sys.exit("Unexpected installer format")
+p.write_text(s)
+PYTHON
   bash -n install.sh
   git add README.md install.sh
-  git commit -m "release: pin Rookway CLI $tag"
-  git tag -a "$tag" -m "Rookway CLI $tag"
-  git push origin "refs/tags/$tag"
+  if git rev-parse --verify --quiet "refs/tags/$tag" >/dev/null; then
+    # A retry must point at exactly the expected installer update.
+    test "$(git rev-parse "$tag^1")" = "$(git rev-parse HEAD)"
+    test "$(git rev-parse "$tag^{tree}")" = "$(git write-tree)"
+    git restore --staged --worktree README.md install.sh
+  else
+    git commit -m "release: pin Rookway CLI $tag"
+    git tag -a "$tag" -m "Rookway CLI $tag"
+    git push origin "refs/tags/$tag"
+  fi
 fi
 git show "$tag:install.sh" | grep -Fx "tag=$tag"
 git show "$tag:install.sh" | grep -Fx "sha256=$hash"
@@ -52,8 +66,8 @@ from pathlib import Path
 release = json.loads(Path(sys.argv[3]).read_text())
 expected = {name: 'sha256:' + hashlib.sha256((Path(sys.argv[1])/name).read_bytes()).hexdigest()
             for name in (sys.argv[2], 'SHA256SUMS')}
-assert not release['isPrerelease']
-assert {a['name']: a['digest'] for a in release['assets']} == expected
+if release['isPrerelease'] or {a['name']: a['digest'] for a in release['assets']} != expected:
+    sys.exit("Unexpected release metadata")
 PY
 if [[ $draft == true ]]; then gh release edit "$tag" -R "$repo" --draft=false --latest; fi
 for asset in "$name" SHA256SUMS; do
