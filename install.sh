@@ -1,5 +1,5 @@
 #!/bin/bash
-# Download and verify the published macOS Egress Guard installer.
+# Download and verify the published Rookway CLI installer.
 set -euo pipefail
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 umask 077

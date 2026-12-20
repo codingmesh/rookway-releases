@@ -1,13 +1,15 @@
 # Rookway releases
 
-This repository currently distributes the **macOS Egress Guard CLI**. The standalone CLI and the Rookway desktop app have separate versions. The desktop app is not available for public download here.
+This repository distributes **Rookway CLI** for macOS. The Rookway desktop app has a separate release cycle and is currently private.
 
-## macOS Egress Guard CLI
+[Download Rookway CLI](https://github.com/codingmesh/rookway-releases/releases/tag/v0.2.0) · [Release history](https://github.com/codingmesh/rookway-releases/releases)
 
-macOS Egress Guard uses PF and launchd to block new direct connections from
+## Rookway CLI
+
+Rookway CLI uses PF and launchd to block new direct connections from
 physical network interfaces to Anthropic's documented API endpoints and the
 observed OpenAI API addresses. Other public IPv6 traffic remains subject to the Mac's existing network policy.
-This repository distributes the installer, documentation and versioned assets.
+Published archives through v0.2.0 retain their original filenames and may print the former product name. The installed command remains `claude-killswitch`.
 
 ## Install on macOS
 
