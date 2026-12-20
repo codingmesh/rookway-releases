@@ -2,18 +2,20 @@
 
 This repository distributes **Rookway CLI** for macOS. The Rookway desktop app has a separate release cycle and is currently private.
 
-[Download Rookway CLI](https://github.com/codingmesh/rookway-releases/releases/tag/v0.2.0) · [Release history](https://github.com/codingmesh/rookway-releases/releases)
+[Download Rookway CLI](https://github.com/codingmesh/rookway-releases/releases/tag/v0.3.0) · [Release history](https://github.com/codingmesh/rookway-releases/releases)
 
 ## Rookway CLI
 
 Rookway CLI uses PF and launchd to block new direct connections from
 physical network interfaces to Anthropic's documented API endpoints and the
 observed OpenAI API addresses. Other public IPv6 traffic remains subject to the Mac's existing network policy.
-Published archives through v0.2.0 retain their original filenames and may print the former product name. The installed command remains `claude-killswitch`.
+### Upgrading from 0.2.0 or earlier
+
+Save your settings first. Remove the old service using its original command, `sudo /usr/local/sbin/claude-killswitch uninstall`, before installing 0.3.0 or later. Protection can lapse during this switch. For an existing desktop installation, use the matching installer in the app. Both clients manage the same service.
 
 ## Install on macOS
 
-Run as a regular user. The installer downloads v0.2.0 over HTTPS, verifies the
+Run as a regular user. The installer downloads v0.3.0 over HTTPS, verifies the
 archive against its pinned SHA-256 digest, and asks for administrator access
 when applying the configuration. It uses tools shipped with macOS.
 
@@ -22,8 +24,8 @@ installer=$(curl -qfsSL https://raw.githubusercontent.com/codingmesh/rookway-rel
 ```
 
 To review the script first or pin the installer itself, download it from the
-[v0.2.0 tag](https://github.com/codingmesh/rookway-releases/blob/v0.2.0/install.sh).
-The [release](https://github.com/codingmesh/rookway-releases/releases/tag/v0.2.0)
+[v0.3.0 tag](https://github.com/codingmesh/rookway-releases/blob/v0.3.0/install.sh).
+The [release](https://github.com/codingmesh/rookway-releases/releases/tag/v0.3.0)
 also contains the archive and its checksum manifest.
 
 ### Preflight and automation
@@ -37,11 +39,11 @@ after the download completes successfully.
 ### Status and uninstall
 
 ```sh
-sudo /usr/local/sbin/claude-killswitch status
-sudo /usr/local/sbin/claude-killswitch uninstall
+sudo /usr/local/sbin/rookway status
+sudo /usr/local/sbin/rookway uninstall
 ```
 
-Updates can be installed with the same install command. To run the shipped
+For updates within the new service identity, use the same install command. To run the shipped
 acceptance tools, download and verify the release archive and see its README.
 The tested scope is direct TCP 443 to the current IPv4 and native IPv6
 addresses of api.anthropic.com, with an ordinary connection on the physical

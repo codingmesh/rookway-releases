@@ -16,10 +16,20 @@ done
 [[ $(uname -s) == Darwin ]] || { echo "macOS is required." >&2; exit 1; }
 [[ $EUID != 0 ]] || { echo "Run as a regular user. The installer requests sudo locally." >&2; exit 1; }
 
-tag=v0.2.0
-sha256=7571f2d97cc1dcd12a33eee7a7edab464d19c12a18ac0fd3022ae3b0e11cb965
-archive="macos-egress-guard-$tag.tar.gz"
+tag=v0.3.0
+sha256=6f307ba04a9a7b2ca18428eb4b2773488b54416705bbdb03a7a827e5033282ca
+archive="rookway-cli-$tag.tar.gz"
 url="https://github.com/codingmesh/rookway-releases/releases/download/$tag/$archive"
+# A fresh service identifier cannot replace an older installation in place.
+case " $* " in
+  *" --check "*) ;;
+  *)
+    if [[ -e /Library/LaunchDaemons/io.github.claude-killswitch.macos.plist ||
+          -e /etc/pf.anchors/io.github.claude-killswitch.macos ]]; then
+      echo "Remove the old service with its original uninstaller before installing Rookway CLI." >&2
+      exit 1
+    fi ;;
+esac
 work=$(mktemp -d)
 trap '/bin/rm -r -- "$work"' EXIT
 trap 'exit 130' INT
@@ -30,4 +40,4 @@ trap 'exit 143' TERM
 cd "$work"
 printf '%s  %s\n' "$sha256" "$archive" | /usr/bin/shasum -a 256 -c -
 /usr/bin/tar -xzf "$archive"
-./macos-egress-guard/install.sh "$@"
+./rookway-cli/install.sh "$@"
