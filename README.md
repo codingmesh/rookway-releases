@@ -8,7 +8,8 @@ This repository distributes **Rookway CLI** for macOS. The Rookway desktop app h
 
 Rookway CLI uses PF and launchd to block new direct connections from
 physical network interfaces to Anthropic's documented API endpoints and the
-observed OpenAI API addresses. Other public IPv6 traffic remains subject to the Mac's existing network policy.
+observed OpenAI API addresses. Other public IPv6 traffic remains subject to the existing network policy.
+
 ### Upgrading from 0.2.0 or earlier
 
 Save your settings first. Remove the old service using its original command, `sudo /usr/local/sbin/claude-killswitch uninstall`, before installing 0.3.0 or later. Protection can lapse during this switch. For an existing desktop installation, use the matching installer in the app. Both clients manage the same service.
