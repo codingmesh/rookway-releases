@@ -1,0 +1,20 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Rookway</title>
+        <sparkle:bundleIdentifier>io.github.codingmesh.rookway</sparkle:bundleIdentifier>
+        <item>
+            <title>0.29.0</title>
+            <pubDate>Sun, 20 Dec 2026 18:04:19 -0800</pubDate>
+            <sparkle:version>45</sparkle:version>
+            <sparkle:shortVersionString>0.29.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/codingmesh/rookway-releases/releases/download/rookway-v0.29.0/Rookway.dmg" length="4856832" type="application/octet-stream" sparkle:edSignature="lh4IXpFfb77iHnyhHQk+gchhB6HTYFfkW0NevHXyHkrBw7+QWpnFubiVVl3aNzZMp5VZIMQAs9erBzjx1HfYBw=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: HkTLOpw4y4INTeQvj6BJN7Eoqlz0qEC6Gc+i2dbBB/HYod1cK0EoOA5abWwGvWcGxQPwfR6xs5qR2F4UhKnBBg==
+length: 1224
+-->

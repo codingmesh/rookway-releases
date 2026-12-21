@@ -1,6 +1,18 @@
 # Rookway releases
 
-This repository distributes **Rookway CLI** for macOS. The Rookway desktop app has a separate release cycle and is currently private.
+Rookway for macOS and the standalone CLI are distributed here. The desktop source is private.
+
+## Rookway for macOS · 0.29.0 preview
+
+[Download DMG](https://github.com/codingmesh/rookway-releases/releases/download/rookway-v0.29.0/Rookway.dmg) · [Full PKG](https://github.com/codingmesh/rookway-releases/releases/download/rookway-v0.29.0/Rookway.pkg) · [Checksums and installation notes](https://github.com/codingmesh/rookway-releases/releases/tag/rookway-v0.29.0)
+
+Apple silicon, macOS 13 or later. **Requires an existing license.** No checkout or trial is available. This preview has no Developer ID signature or Apple notarization. Gatekeeper may block it. Keep system security enabled.
+
+Install the disk image by dragging the app to Applications. Eject the disk image, open the installed copy, activate and choose Set Up. The full installer stages the helper for you. Both paths require administrator approval to enable protection. An independent CLI service must be removed first. Back up settings before switching.
+
+The client and service verify signed Keygen machine files independently. Checks use your license and a product-specific device fingerprint. Offline access is limited to seven days or the license expiry, whichever comes first. **Expiry can allow direct connections.** Uninstall the service before deleting the app.
+
+## Standalone CLI download
 
 [Download Rookway CLI](https://github.com/codingmesh/rookway-releases/releases/tag/v0.3.1) · [Release history](https://github.com/codingmesh/rookway-releases/releases)
 
