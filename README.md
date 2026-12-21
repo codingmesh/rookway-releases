@@ -2,7 +2,7 @@
 
 This repository distributes **Rookway CLI** for macOS. The Rookway desktop app has a separate release cycle and is currently private.
 
-[Download Rookway CLI](https://github.com/codingmesh/rookway-releases/releases/tag/v0.3.0) · [Release history](https://github.com/codingmesh/rookway-releases/releases)
+[Download Rookway CLI](https://github.com/codingmesh/rookway-releases/releases/tag/v0.3.1) · [Release history](https://github.com/codingmesh/rookway-releases/releases)
 
 ## Rookway CLI
 
@@ -16,7 +16,7 @@ Save your settings first. Remove the old service using its original command, `su
 
 ## Install on macOS
 
-Run as a regular user. The installer downloads v0.3.0 over HTTPS, verifies the
+Run as a regular user. The installer downloads v0.3.1 over HTTPS, verifies the
 archive against its pinned SHA-256 digest, and asks for administrator access
 when applying the configuration. It uses tools shipped with macOS.
 
@@ -25,8 +25,8 @@ installer=$(curl -qfsSL https://raw.githubusercontent.com/codingmesh/rookway-rel
 ```
 
 To review the script first or pin the installer itself, download it from the
-[v0.3.0 tag](https://github.com/codingmesh/rookway-releases/blob/v0.3.0/install.sh).
-The [release](https://github.com/codingmesh/rookway-releases/releases/tag/v0.3.0)
+[v0.3.1 tag](https://github.com/codingmesh/rookway-releases/blob/v0.3.1/install.sh).
+The [release](https://github.com/codingmesh/rookway-releases/releases/tag/v0.3.1)
 also contains the archive and its checksum manifest.
 
 ### Preflight and automation
